@@ -23,3 +23,5 @@ jobs:
       env:
         CI: true
         GOOGLE_BOOKS_API_KEY: ${{ secrets.GOOGLE_BOOKS_API_KEY }}
+        ISBNLAB_API_KEY: ${{ secrets.ISBNLAB_API_KEY }}
+        ISBNDB_API_KEY: ${{ secrets.ISBNDB_API_KEY }}

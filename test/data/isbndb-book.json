@@ -1,0 +1,50 @@
+{
+  "book": {
+    "title": "Code Complete",
+    "title_long": "Code Complete",
+    "isbn": "9780735619678",
+    "isbn13": "9780735619678",
+    "isbn10": "0735619670",
+    "binding": "Paperback",
+    "publisher": "Microsoft Press",
+    "language": "eng",
+    "date_published": "2004",
+    "edition": "2",
+    "edition_number": 2,
+    "pages": 914,
+    "image": "https://images.isbndb.com/covers/24897073482449.jpg",
+    "synopsis": "Widely considered one of the best practical guides to programming, Steve McConnell's original CODE COMPLETE has been helping developers write better software for more than a decade.",
+    "authors": [
+      "McConnell, Steve",
+      "McConnell Steven C."
+    ],
+    "subjects": [
+      "Computer software -- Development -- Handbooks, manuals, etc.",
+      "Programowanie (informatyka)"
+    ],
+    "other_isbns": [
+      {
+        "isbn": "9780735636972",
+        "binding": "fpid13alias"
+      }
+    ],
+    "thema": [
+      {
+        "code": "UM",
+        "name": "Computer programming / software engineering",
+        "type": "subject",
+        "main": true
+      },
+      {
+        "code": "M",
+        "name": "Medicine and Nursing",
+        "type": "subject",
+        "main": false
+      }
+    ],
+    "genres": [
+      "Technology",
+      "Medicine"
+    ]
+  }
+}

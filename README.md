@@ -32,11 +32,28 @@ isbn-format 0735619670
                                 %P for publisher
                                 %J for raw JSON
                                 default is "%A - %T (%Y) %I"
+    -p, --provider=LIST       comma-separated provider order to try:
+                                isbndb, isbnlab, google, openlibrary
+                                default is the configured providers in that
+                                order, then google and openlibrary
+                                (isbndb/isbnlab need their API keys)
     -s, --sanitize            sanitize the output as a valid filename
     -q, --quiet               quiet mode: don't output errors
     -h, --help                show usage information
     -v, --version             show version information
 ```
+
+### Providers
+`isbn-format` tries providers in order until one returns a book:
+
+- `isbndb`: used first when `ISBNDB_API_KEY` is set (requires an ISBNdb subscription; rate limits depend on the plan).
+- `isbnlab`: used next when `ISBNLAB_API_KEY` is set. Get a free token at <https://www.isbnlab.com/register> (free tier: 1 request/second, 1000 requests/day).
+- `google`: uses `GOOGLE_BOOKS_API_KEY` when set.
+- `openlibrary`: no key required.
+
+Configured providers are tried first in that order, followed by `google, openlibrary`. With neither key, the default order is `google, openlibrary`. Use `-p/--provider` to override it, e.g. `isbn-format -p isbndb,google 9780735619678`.
+
+Provider attempts and any remaining API quota reported by the provider are logged to stderr. ISBNdb daily quotas include the reset countdown; ISBNLab does not expose a reset time.
 
 ### isbn-detect
 ```
@@ -95,12 +112,34 @@ for f in "$@"; do isbn-bulk-rename "$f"; done
 notify-send -t 3000 "ISBN renaming done"
 ```
 
+### Using API keys
+If you have API keys for ISBNLab / ISBNdb / Google Books, you can do the following:
+
+- Create a hidden file (`chmod 600`) with the keys, e.g. `~/.apikeys`:
+```bash
+export ISBNLAB_API_KEY=XXX
+export ISBNDB_API_KEY=YYY
+```
+- Source this file in your `~/.bashrc` file:
+```bash
+. "$HOME/.apikeys"
+```
+
+- Source this file in your `~/.xsessionrc` file for the Nautilus scripts:
+```bash
+if [ -d "$HOME/.apikeys"]; then
+  . "$HOME/.apikeys"
+fi
+```
+
 ## Development
 
-```
+```bash
 git clone https://github.com/infojunkie/isbn-info
 npm install
-GOOGLE_BOOKS_API_KEY=your_api_key npm test
+GOOGLE_BOOKS_API_KEY=your_api_key ISBNLAB_API_KEY=your_api_key ISBNDB_API_KEY=your_api_key npm test
 npm run build
 npm run link
 ```
+
+Live API tests are skipped when the corresponding API key is not set.

@@ -1,0 +1,107 @@
+{
+  "@context": "/api/contexts/Book",
+  "@id": "/api/book/isbn/9780735619678",
+  "@type": "Book",
+  "id": 3439124,
+  "isbn10": "0735619670",
+  "isbn13": "9780735619678",
+  "workId": 15368999,
+  "title": "Code Complete",
+  "subtitle": "A Practical Handbook of Software Construction, Second Edition",
+  "numberOfPages": 960,
+  "description": "<p>Widely considered one of the best practical guides to programming, Steve McConnell’s original CODE COMPLETE has been helping developers write better software for more than a decade.</p>",
+  "publishers": [
+    {
+      "id": 838,
+      "slug": "microsoft-press",
+      "name": "Microsoft Press"
+    }
+  ],
+  "imprint": [
+    {
+      "slug": "microsoft-press",
+      "name": "Microsoft Press"
+    }
+  ],
+  "publishDate": "2004-06-09T00:00:00+00:00",
+  "publishDatePrecision": "day",
+  "physicalFormat": "Paperback / softback",
+  "covers": [
+    "https://covers.isbnlab.com/9780735619678.jpg",
+    "https://covers.isbnlab.com/9780735619678-01.jpg"
+  ],
+  "authors": [
+    {
+      "id": 11064766,
+      "slug": "steve-mcconnell",
+      "name": "Steve McConnell"
+    }
+  ],
+  "contributors": null,
+  "subjects": [
+    {
+      "id": 6411,
+      "slug": "professional",
+      "name": "Professional"
+    }
+  ],
+  "genres": [
+    {
+      "id": 1085,
+      "slug": "COM051010",
+      "name": "COMPUTERS / Languages / General"
+    },
+    {
+      "id": 1139,
+      "slug": "COM061000",
+      "name": "COMPUTERS / Distributed Systems / Client-Server Computing"
+    }
+  ],
+  "series": null,
+  "otherEditions": null,
+  "previousEdition": null,
+  "nextEdition": null,
+  "physicalDimensions": null,
+  "ratings": {
+    "summary": {
+      "average": 4.2368421052631575,
+      "count": 76,
+      "sum": 0
+    },
+    "counts": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    }
+  },
+  "language": "English",
+  "languageCode": "en",
+  "saleStatus": null,
+  "excerpt": null,
+  "reviewQuotes": null,
+  "retailLinks": null,
+  "categories": null,
+  "aiSummary": null,
+  "canonicalEditionId": 15595955,
+  "estimatedReadTime": 1176,
+  "languagesCount": 5,
+  "link": "https://www.isbnlab.com/book/9780735619678/code-complete",
+  "isbnModel": {
+    "isbn10": "0735619670",
+    "isbn10Formatted": "0-7356-1967-0",
+    "isbn13": "9780735619678",
+    "isbn13Formatted": "978-0-7356-1967-8",
+    "ean": "9780735619678",
+    "asin": "0735619670",
+    "prefix": "978",
+    "registrationGroup": "0",
+    "registrationGroupName": "English language",
+    "groupIdentifier": "978-0",
+    "registrant": "7356",
+    "publication": "1967",
+    "checkDigit": "8"
+  },
+  "otherEditionsCount": 10
+}

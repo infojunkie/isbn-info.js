@@ -1,6 +1,6 @@
 {
   "name": "isbn-info",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "Console tools to identify books by their ISBN and output formatted metadata.",
   "repository": {
     "type": "git",
@@ -26,7 +26,7 @@
     "src/isbn-extract.sh"
   ],
   "dependencies": {
-    "isbn3": "^1.1.19",
+    "isbn3": "^2.0.13",
     "issn": "^1.0.6",
     "meow": "^10.1.2",
     "node-fetch": "^3.3.2"

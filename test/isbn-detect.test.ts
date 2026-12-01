@@ -53,6 +53,16 @@ describe('isbn-detect', function() {
     }
   });
 
+  it('detects ISBNs with newly assigned registration ranges', function() {
+    const options: DetectOptions = {
+      flags: {
+        'type': 'isbn'
+      }
+    };
+
+    assert.deepStrictEqual(isbnDetect('ISBN 978-981-92-2116-5', options), ['9789819221165']);
+  });
+
   it('detects valid ISSNs', function() {
     const tests: TestCase[] = [
       {
