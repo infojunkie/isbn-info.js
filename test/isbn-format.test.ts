@@ -134,7 +134,7 @@ describe('isbn-format', function() {
     }
   });
 
-  it('does not crash on empty fields', async function() {
+  it('omits a missing field and its surrounding punctuation', async function() {
     const book: BookData = JSON.parse(fs.readFileSync('./test/data/book.json', 'utf-8'));
     delete book.publishedDate;
     requestStub!.resolves({
@@ -155,7 +155,35 @@ describe('isbn-format', function() {
       }
     };
 
-    assert.strictEqual(await isbnFormat('9780735619678', options), 'Steve McConnell - (Unknown) Code Complete');
+    assert.strictEqual(await isbnFormat('9780735619678', options), 'Steve McConnell - Code Complete');
+    options.flags.format = '[%y] %T (%Y) %I3';
+    assert.strictEqual(await isbnFormat('9780735619678', options), 'Code Complete 9780735619678');
+    options.flags.format = '%T (%Y)';
+    options.flags.sanitize = true;
+    assert.strictEqual(await isbnFormat('9780735619678.pdf', options), 'Code Complete.pdf');
+  });
+
+  it('keeps token-like text in metadata and handles adjacent missing fields', async function() {
+    const book = { title: 'Unknown', authors: ['A %Y'], publisher: '   ', description: '' };
+    requestStub!.resolves({
+      ok: true,
+      status: 200,
+      json: async () => ({ totalItems: 1, items: [{ volumeInfo: book }] })
+    });
+    const options = { flags: { quiet: true, sanitize: false, provider: 'google', format: '%T' } };
+    assert.strictEqual(await isbnFormat('9780735619678', options), 'Unknown');
+    options.flags.format = '%A [%P](%D) %T';
+    assert.strictEqual(await isbnFormat('9780735619678', options), 'A %Y Unknown');
+    options.flags.format = 'Books  by %A  (%Y)  %T';
+    assert.strictEqual(await isbnFormat('9780735619678', options), 'Books  by A %Y Unknown');
+    options.flags.format = '%T(%IS)%I0';
+    assert.strictEqual(await isbnFormat('9780735619678', options), 'Unknown0735619670');
+    options.flags.format = '[%T](%Y)«%I0»';
+    assert.strictEqual(await isbnFormat('9780735619678', options), '[Unknown]«0735619670»');
+    options.flags.format = '%J';
+    const json = await isbnFormat('9780735619678', options);
+    assert.ok(json!.includes('\n\t'));
+    assert.deepStrictEqual(JSON.parse(json!).authors, ['A %Y']);
   });
 
   it('returns null on empty result', async function() {
