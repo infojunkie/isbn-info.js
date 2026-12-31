@@ -1,6 +1,6 @@
 {
   "name": "isbn-info",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "description": "Console tools to identify books by their ISBN and output formatted metadata.",
   "repository": {
     "type": "git",
@@ -15,7 +15,8 @@
   "type": "module",
   "scripts": {
     "build": "tsc",
-    "test": "mocha --require tsx test/**/*.test.ts"
+    "typecheck": "tsc --noEmit && tsc -p test/tsconfig.json",
+    "test": "tsc -p test/tsconfig.json && mocha --require tsx test/**/*.test.ts"
   },
   "author": "Karim Ratib <karim.ratib@gmail.com> (https://github.com/infojunkie)",
   "license": "GPL-3.0-only",
@@ -39,9 +40,9 @@
     "mocha": "^10.0.0",
     "sinon": "^13.0.1",
     "tsx": "^4.7.0",
-    "typescript": "^5.3.3"
+    "typescript": "^6.0.3"
   },
   "allowScripts": {
-    "esbuild@0.28.1": true
+    "esbuild@0.28.2": true
   }
 }

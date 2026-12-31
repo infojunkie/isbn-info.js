@@ -47,7 +47,7 @@ interface ISBN3Result {
   isbn13?: string;
 }
 
-interface MeowOptions {
+interface FormatOptions {
   flags: {
     format: string;
     provider?: string;
@@ -56,6 +56,9 @@ interface MeowOptions {
     help?: boolean;
     version?: boolean;
   };
+}
+
+interface MeowOptions extends FormatOptions {
   input: string[];
   showHelp: () => void;
 }
@@ -658,7 +661,7 @@ function parseProviders(input?: string): string[] | null {
   return providers.length ? providers : null;
 }
 
-export async function isbnFormat(input: string, OPTIONS: MeowOptions): Promise<string | null> {
+export async function isbnFormat(input: string, OPTIONS: FormatOptions): Promise<string | null> {
   return new Promise(function(resolve, reject) {
     const isbn = parseInput(input);
     if (!isbn) {
@@ -734,7 +737,7 @@ function sanitizeFilename(title: string): string {
     .trim()
 }
 
-function formatBook(input: string, book: BookMetadata, OPTIONS: MeowOptions): string | null {
+function formatBook(input: string, book: BookMetadata, OPTIONS: FormatOptions): string | null {
   // https://developers.google.com/books/docs/v1/reference/volumes
   const replacements: Record<string, (book: BookMetadata) => string> = {
     '%I0': (book: BookMetadata) => book.industryIdentifiers.filter(id => id.type === 'ISBN_10')[0].identifier,

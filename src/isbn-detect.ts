@@ -70,7 +70,7 @@ if (!isMochaRunning(global)) {
   matches.forEach(match => { console.log(match); });
 }
 
-export function isbnDetect(text: string, OPTIONS: DetectOptions): string[] {
+export function isbnDetect(text: string, OPTIONS: Pick<DetectOptions, 'flags'>): string[] {
   // Adapted from
   // https://www.oreilly.com/library/view/regular-expressions-cookbook/9781449327453/ch04s13.html
   const regexes = {
