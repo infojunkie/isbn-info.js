@@ -739,44 +739,49 @@ function sanitizeFilename(title: string): string {
 
 function formatBook(input: string, book: BookMetadata, OPTIONS: FormatOptions): string | null {
   // https://developers.google.com/books/docs/v1/reference/volumes
-  const replacements: Record<string, (book: BookMetadata) => string> = {
-    '%I0': (book: BookMetadata) => book.industryIdentifiers.filter(id => id.type === 'ISBN_10')[0].identifier,
-    '%I3': (book: BookMetadata) => book.industryIdentifiers.filter(id => id.type === 'ISBN_13')[0].identifier,
-    '%IS': (book: BookMetadata) => book.industryIdentifiers.filter(id => id.type === 'ISSN')[0].identifier,
-    '%I': (book: BookMetadata) => book.industryIdentifiers.filter(id => id.type === 'ISBN_13' || id.type === 'ISBN_10')[0].identifier,
+  const replacements: Record<string, (book: BookMetadata) => string | undefined> = {
+    '%I0': (book: BookMetadata) => book.industryIdentifiers.find(id => id.type === 'ISBN_10')?.identifier,
+    '%I3': (book: BookMetadata) => book.industryIdentifiers.find(id => id.type === 'ISBN_13')?.identifier,
+    '%IS': (book: BookMetadata) => book.industryIdentifiers.find(id => id.type === 'ISSN')?.identifier,
+    '%I': (book: BookMetadata) => book.industryIdentifiers.find(id => id.type === 'ISBN_13' || id.type === 'ISBN_10')?.identifier,
     '%T': (book: BookMetadata) => [].concat(book.title as any, book.subtitle as any).filter(v => v).join('. ').replace(':', '.').replace(/[\r\n\s]+/g, ' '),
-    '%Y': (book: BookMetadata) => book.publishedDate.match(/\d{4}/)![0],
-    '%A': (book: BookMetadata) => book.authors.join(', '),
+    '%Y': (book: BookMetadata) => book.publishedDate?.match(/\d{4}/)?.[0],
+    '%A': (book: BookMetadata) => book.authors?.join(', '),
     '%D': (book: BookMetadata) => book.description || '',
     '%P': (book: BookMetadata) => book.publisher,
     '%J': (book: BookMetadata) => JSON.stringify(book, null, '\t')
   }
-  const result = Object.keys(replacements).reduce((result, pattern) => {
-    const regex = new RegExp(pattern, 'gi');
-    return result.replace(regex, function() {
-      try {
-        const field = replacements[pattern]!(book);
-        if (!field) {
-          if (!OPTIONS.flags['quiet']) console.warn(`Pattern ${pattern} empty for ${input}`);
-          return 'Unknown';
-        }
-        return field;
-      }
-      catch (e) {
-        if (e instanceof TypeError) {
-          if (!OPTIONS.flags['quiet']) console.warn(`Pattern ${pattern} broke for ${input}`);
-          return 'Unknown';
-        }
-        else {
-          throw e;
-        }
-      }
-    });
-  }, OPTIONS.flags['format']);
+  // Split the template, not the expanded values: metadata (including %J)
+  // can contain whitespace, punctuation and even text that looks like a token.
+  const tokens = new RegExp('(' + Object.keys(replacements).join('|') + ')', 'gi');
+  const parts = OPTIONS.flags.format.split(tokens);
+  let result = '';
+  let literal = parts[0];
 
-  // Discard empty result.
-  const empty = new RegExp(Object.keys(replacements).join('|'), 'gi');
-  if (result === OPTIONS.flags['format'].replace(empty, 'Unknown')) return null;
+  for (let i = 1; i < parts.length; i += 2) {
+    const pattern = parts[i].toUpperCase();
+    const next = parts[i + 1];
+    const field = replacements[pattern](book);
+
+    if (field?.trim()) {
+      result += literal + field;
+      literal = next;
+    }
+    else {
+      if (!OPTIONS.flags.quiet) console.warn(`Pattern ${pattern} empty for ${input}`);
+      // Stop at whitespace or a neighbouring field's brackets, e.g. (%A)(%Y).
+      const before = literal.replace(/[^\s\p{Pe}\p{Pf}]+$/u, '');
+      const after = next.replace(/^[^\s\p{Ps}\p{Pi}]+/u, '');
+      literal = /\s$/.test(before) && /^\s/.test(after)
+        ? before.trimEnd() + ' ' + after.trimStart()
+        : before + after;
+      if (!result) literal = literal.trimStart();
+      if (i === parts.length - 2) literal = literal.trimEnd();
+    }
+  }
+
+  if (!result) return null;
+  result += literal;
 
   return OPTIONS.flags['sanitize'] ? sanitizeFilename(result + path.extname(input)) : result;
 }

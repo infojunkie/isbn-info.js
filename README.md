@@ -43,6 +43,11 @@ isbn-format 0735619670
     -v, --version             show version information
 ```
 
+Missing fields are omitted along with any adjoining non-whitespace characters
+in the format string, up to the next space or token. For example, `%A - (%Y) %T`
+becomes `Steve McConnell - Code Complete` if the book has no publication date.
+If none of the requested fields are available, no filename is produced.
+
 ### Providers
 `isbn-format` tries providers in order until one returns a book:
 
